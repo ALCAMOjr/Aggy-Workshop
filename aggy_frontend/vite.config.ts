@@ -1,0 +1,18 @@
+import { fileURLToPath, URL } from 'node:url';
+import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite';
+
+/**
+ * Configures Vue compilation, the source alias, and the local development server.
+ */
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+  server: {
+    host: 'localhost',
+    port: 5173,
+    strictPort: true,
+  },
+});
